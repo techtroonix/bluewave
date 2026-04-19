@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bluewave | The Future of Food Technology</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary-blue: #0066FF;
+            --deep-blue: #001a33;
+            --electric-cyan: #00D9FF;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --bg-dark: #001529;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #001529;
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        /* Brighter Animated Background */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #001529, #002a4d, #004080, #001529);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Wave Animation - SEAMLESS LOOP FULL WIDTH */
+        .wave-container {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+        
+        .wave {
+            position: relative;
+            display: block;
+            width: 200%; /* Double width for seamless loop */
+            height: 150px;
+            animation: waveMove 10s linear infinite;
+        }
+        
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } /* Move half way to loop */
+        }
+        
+        /* Glass Morphism - Brighter */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .glass-nav {
+            background: rgba(0, 21, 41, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Glow Effects */
+        .glow-text {
+            text-shadow: 0 0 40px rgba(0, 217, 255, 0.6);
+        }
+        
+        .glow-box {
+            box-shadow: 0 0 60px rgba(0, 102, 255, 0.4);
+        }
+        
+        /* Logo Styles - BIGGER HERO LOGO */
+        .hero-logo {
+            filter: drop-shadow(0 0 40px rgba(0, 150, 255, 0.6));
+            animation: gentleFloat 6s ease-in-out infinite;
+        }
+        
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #001529;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #004080;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0066FF;
+        }
+        
+        /* Button Hover Effects */
+        .btn-primary {
+            background: linear-gradient(135deg, #0066FF 0%, #00D9FF 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn-primary:hover:before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 102, 255, 0.6);
+        }
+        
+        /* Card Hover */
+        .solution-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .solution-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 217, 255, 0.6);
+            box-shadow: 0 20px 60px rgba(0, 102, 255, 0.3);
+        }
+        
+        /* Industry Icons - Brighter */
+        .industry-icon {
+            background: linear-gradient(135deg, rgba(0,102,255,0.3) 0%, rgba(0,217,255,0.2) 100%);
+            border: 1px solid rgba(0, 217, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .industry-icon:hover {
+            background: linear-gradient(135deg, rgba(0,102,255,0.5) 0%, rgba(0,217,255,0.3) 100%);
+            transform: scale(1.1);
+            border-color: rgba(0, 217, 255, 0.8);
+        }
+        
+        /* Process Steps */
+        .process-step {
+            position: relative;
+        }
+        
+        .process-step::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            right: -50%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(0,217,255,0.5), transparent);
+            transform: translateY(-50%);
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .process-step::after {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="gradient-bg">
+
+    <!-- Navigation - WITH BLUEWAVE TEXT -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3 group cursor-pointer">
+                    <img src="bluewavelogo.jpeg" alt="Bluewave" class="h-10 w-auto object-contain">
+                    <span class="font-display font-bold text-2xl tracking-wider text-white">BLUE<span class="text-cyan-400">WAVE</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm font-medium tracking-wide">HOME</a>
+                    <a href="#about" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm font-medium tracking-wide">ABOUT</a>
+                    <a href="#technology" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm font-medium tracking-wide">TECHNOLOGY</a>
+                    <a href="#solutions" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm font-medium tracking-wide">SOLUTIONS</a>
+                    <a href="#contact" class="btn-primary px-6 py-2.5 rounded-full text-white font-semibold text-sm tracking-wide">PARTNER WITH US</a>
+                </div>
+                
+                <button class="md:hidden text-white text-2xl" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden glass border-t border-white/10">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-2 text-gray-300 hover:text-cyan-400">Home</a>
+                <a href="#about" class="block px-3 py-2 text-gray-300 hover:text-cyan-400">About</a>
+                <a href="#technology" class="block px-3 py-2 text-gray-300 hover:text-cyan-400">Technology</a>
+                <a href="#solutions" class="block px-3 py-2 text-gray-300 hover:text-cyan-400">Solutions</a>
+                <a href="#contact" class="block px-3 py-2 text-cyan-400 font-semibold">Contact Us</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - FULL PAGE LOGO -->
+<section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="w-full h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="reveal active w-full h-full flex items-center justify-center">
+            <!-- LOGO TAKES UP WHOLE PAGE -->
+            <img src="bluewavelogo.png" alt="Bluewave" class="hero-logo w-full h-full max-w-none max-h-none object-contain p-4 md:p-8 lg:p-12">
+        </div>
+    </div>
+    
+    <!-- Wave SVG - SEAMLESS LOOP FULL WIDTH -->
+    <div class="wave-container">
+        <svg class="wave" viewBox="0 0 1200 120" preserveAspectRatio="none" shape-rendering="auto">
+            <path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" fill="rgba(0, 150, 255, 0.2)"></path>
+            <path d="M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z" fill="rgba(0, 217, 255, 0.15)"></path>
+            <path d="M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z" fill="rgba(0, 60, 120, 0.3)"></path>
+        </svg>
+    </div>
+</section>
+
+    <!-- About Section - NOW WITH THE TAGLINE -->
+    <section id="about" class="py-24 relative bg-[#001529]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-bold mb-8 leading-tight glow-text">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Blending F&B Experience with</span><br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-400">Cutting-Edge Food Technology</span>
+                </h1>
+                <div class="w-32 h-1 bg-gradient-to-r from-cyan-400 to-blue-600 mx-auto mb-8"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                        From a single stall to 15 restaurants, a central kitchen, and a catering powerhouse. Bluewave is now redefining the future of food through retort technology.
+                    </p>
+                    
+                    <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                        For nearly two decades, Bluewave has been at the forefront of the food & beverage industry—building brands, serving communities, and scaling operations with consistency and heart.
+                    </p>
+                    
+                    <p class="text-gray-300 text-lg leading-relaxed mb-8 font-medium">
+                        Today, we take a bold step forward. We are integrating food technology into our DNA—unlocking new ways for F&B businesses to grow, scale, and thrive in a rapidly changing world.
+                    </p>
+                    
+                    <div class="glass p-6 rounded-2xl border-l-4 border-cyan-400">
+                        <p class="text-xl font-display italic text-white">
+                            "The Future is Retort—Smart Food. Scalable Systems. Global Reach."
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="relative reveal">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-3xl opacity-30 blur-xl"></div>
+                    <div class="relative glass rounded-3xl p-8 glow-box">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="bg-white/10 rounded-2xl p-6 text-center hover:bg-white/20 transition-colors">
+                                <i class="fas fa-store text-4xl text-cyan-400 mb-3"></i>
+                                <div class="text-2xl font-bold font-display">15</div>
+                                <div class="text-sm text-gray-300">Restaurants</div>
+                            </div>
+                            <div class="bg-white/10 rounded-2xl p-6 text-center hover:bg-white/20 transition-colors">
+                                <i class="fas fa-industry text-4xl text-cyan-400 mb-3"></i>
+                                <div class="text-2xl font-bold font-display">1</div>
+                                <div class="text-sm text-gray-300">Central Kitchen</div>
+                            </div>
+                            <div class="bg-white/10 rounded-2xl p-6 text-center hover:bg-white/20 transition-colors">
+                                <i class="fas fa-truck text-4xl text-cyan-400 mb-3"></i>
+                                <div class="text-2xl font-bold font-display">24/7</div>
+                                <div class="text-sm text-gray-300">Catering</div>
+                            </div>
+                            <div class="bg-white/10 rounded-2xl p-6 text-center hover:bg-white/20 transition-colors">
+                                <i class="fas fa-globe text-4xl text-cyan-400 mb-3"></i>
+                                <div class="text-2xl font-bold font-display">Global</div>
+                                <div class="text-sm text-gray-300">Expansion Ready</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section id="technology" class="py-24 relative overflow-hidden bg-[#001d3d]">
+        <div class="absolute inset-0 bg-gradient-to-b from-blue-900/30 to-transparent"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">
+                    Retort <span class="text-cyan-400">Technology</span>
+                </h2>
+                <p class="text-gray-300 text-lg">
+                    Retort processing is a breakthrough in modern food production—allowing meals to be fully cooked, sealed, and preserved under high pressure and heat.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-4 gap-6 mb-16">
+                <div class="process-step reveal text-center">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full glass flex items-center justify-center border border-cyan-500/30 relative z-10">
+                        <i class="fas fa-fire text-3xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">High Pressure Heat</h3>
+                    <p class="text-gray-400 text-sm">Fully cooked under precise conditions</p>
+                </div>
+                
+                <div class="process-step reveal text-center" style="transition-delay: 0.1s;">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full glass flex items-center justify-center border border-cyan-500/30 relative z-10">
+                        <i class="fas fa-lock text-3xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Vacuum Sealed</h3>
+                    <p class="text-gray-400 text-sm">Airtight preservation maintains freshness</p>
+                </div>
+                
+                <div class="process-step reveal text-center" style="transition-delay: 0.2s;">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full glass flex items-center justify-center border border-cyan-500/30 relative z-10">
+                        <i class="fas fa-clock text-3xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Extended Shelf Life</h3>
+                    <p class="text-gray-400 text-sm">Months of stability without refrigeration</p>
+                </div>
+                
+                <div class="process-step reveal text-center" style="transition-delay: 0.3s;">
+                    <div class="w-20 h-20 mx-auto mb-4 rounded-full glass flex items-center justify-center border border-cyan-500/30 relative z-10">
+                        <i class="fas fa-utensils text-3xl text-cyan-400"></i>
+                    </div>
+                    <h3 class="font-bold text-lg mb-2">Ready to Serve</h3>
+                    <p class="text-gray-400 text-sm">Just heat and enjoy premium quality</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="py-24 bg-[#001529] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-6">
+                    Our <span class="text-cyan-400">Solution</span>
+                </h2>
+                <div class="flex items-center justify-center space-x-4 text-2xl md:text-3xl font-display font-bold">
+                    <span class="text-white">Plug.</span>
+                    <i class="fas fa-arrow-right text-cyan-400 text-xl"></i>
+                    <span class="text-cyan-400">Heat.</span>
+                    <i class="fas fa-arrow-right text-cyan-400 text-xl"></i>
+                    <span class="text-white">Serve.</span>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="solution-card glass rounded-2xl p-6 border border-white/10 reveal">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center mb-4">
+                        <i class="fas fa-industry text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Centralized Production</h3>
+                    <p class="text-gray-400 text-sm">Standardized manufacturing from our central kitchen facility</p>
+                </div>
+                
+                <div class="solution-card glass rounded-2xl p-6 border border-white/10 reveal" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center mb-4">
+                        <i class="fas fa-book text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Standardized Recipes</h3>
+                    <p class="text-gray-400 text-sm">Consistent taste profile across all locations and batches</p>
+                </div>
+                
+                <div class="solution-card glass rounded-2xl p-6 border border-white/10 reveal" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center mb-4">
+                        <i class="fas fa-utensils text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Ready-to-Serve</h3>
+                    <p class="text-gray-400 text-sm">Minimal preparation required—just heat and plate</p>
+                </div>
+                
+                <div class="solution-card glass rounded-2xl p-6 border border-white/10 reveal" style="transition-delay: 0.3s;">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-400 flex items-center justify-center mb-4">
+                        <i class="fas fa-globe-asia text-white text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-xl mb-2">Global Scalability</h3>
+                    <p class="text-gray-400 text-sm">Expand across locations and countries with ease</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+<section id="contact" class="py-24 bg-[#001d3d] border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid md:grid-cols-2 gap-16">
+            <div class="reveal">
+                <h2 class="font-display text-4xl font-bold mb-6">Get in Touch</h2>
+                <p class="text-gray-300 mb-8 text-lg">
+                    Ready to transform your F&B business? Let's explore how we can grow your brand together.
+                </p>
+                
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full glass flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt text-cyan-400"></i>
+                        </div>
+                        <div>
+                            <div class="text-gray-400 text-sm">Location</div>
+                            <div class="font-semibold text-white">Singapore | India</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full glass flex items-center justify-center">
+                            <i class="fas fa-envelope text-cyan-400"></i>
+                        </div>
+                        <div>
+                            <div class="text-gray-400 text-sm">Email</div>
+                            <div class="font-semibold text-white text-sm">sundar@bluewave-intl.com</div>
+                            <div class="font-semibold text-white text-sm">Senthil@bluewave-intl.com</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full glass flex items-center justify-center">
+                            <i class="fab fa-whatsapp text-green-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-gray-400 text-sm">WhatsApp</div>
+                            <div class="font-semibold text-white text-sm">+65 8809 3010 (Singapore)</div>
+                            <div class="font-semibold text-white text-sm">+91 98405 35920 (India)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass rounded-3xl p-8 reveal">
+                <form class="space-y-6" onsubmit="event.preventDefault(); alert('Thank you for your interest! We will contact you shortly.');">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Company Name</label>
+                        <input type="text" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none transition-colors text-white placeholder-gray-500" placeholder="Your company">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Name</label>
+                            <input type="text" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none transition-colors text-white placeholder-gray-500" placeholder="Your name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Phone</label>
+                            <input type="tel" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none transition-colors text-white placeholder-gray-500" placeholder="Your number">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                        <input type="email" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none transition-colors text-white placeholder-gray-500" placeholder="you@company.com">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Interest</label>
+                        <select class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none transition-colors text-white">
+                            <option value="" class="bg-[#001529]">Select an option</option>
+                            <option value="manpower" class="bg-[#001529]">Solve Manpower Issues</option>
+                            <option value="expand" class="bg-[#001529]">Expand Your Brand</option>
+                            <option value="streamline" class="bg-[#001529]">Streamline Operations</option>
+                            <option value="markets" class="bg-[#001529]">Enter New Markets</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                        <textarea rows="4" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-cyan-400 focus:outline-none transition-colors text-white placeholder-gray-500" placeholder="Tell us about your project..."></textarea>
+                    </div>
+                    
+                    <button type="submit" class="w-full btn-primary py-4 rounded-xl font-bold text-lg shadow-lg shadow-cyan-500/30">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-[#001529] border-t border-white/10 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+            <div class="flex items-center space-x-3 mb-4 md:mb-0">
+                <img src="bluewavelogo.jpeg" alt="Bluewave" class="h-8 w-auto object-contain">
+                <span class="font-display font-bold text-xl">BLUE<span class="text-cyan-400">WAVE</span></span>
+            </div>
+            
+            <div class="text-center md:text-right">
+                <p class="text-gray-400 text-sm">sundar@bluewave-intl.com | Senthil@bluewave-intl.com</p>
+                <p class="text-gray-500 text-sm mt-1">© 2026 Bluewave. All rights reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Floating Button - Singapore Number -->
+<a href="https://wa.me/6588093010" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl transition-all hover:scale-110 group flex items-center space-x-2 pr-6">
+    <i class="fab fa-whatsapp text-2xl"></i>
+    <span class="font-semibold max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 whitespace-nowrap">Chat with us</span>
+</a>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.add('bg-opacity-95');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+        
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
