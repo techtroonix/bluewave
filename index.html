@@ -206,6 +206,396 @@
                 display: none;
             }
         }
+
+
+        /* =====================================================
+           BLUEWAVE RESPONSIVE LAYOUT
+           Desktop styles above remain unchanged.
+           Tablet: 768px–1024px | Mobile: up to 767px
+        ====================================================== */
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        /* TABLET */
+        @media screen and (min-width: 768px) and (max-width: 1024px) {
+            /* Use the compact navigation on tablet screens */
+            #navbar .hidden.md\:flex {
+                display: none !important;
+            }
+
+            #navbar button.md\:hidden {
+                display: block !important;
+            }
+
+            #navbar .h-20 {
+                height: 72px;
+            }
+
+            #mobileMenu {
+                max-height: calc(100vh - 72px);
+                overflow-y: auto;
+            }
+
+            /* Hero logo */
+            #home {
+                min-height: 85vh;
+            }
+
+            #home > div {
+                height: 85vh;
+            }
+
+            .hero-logo {
+                width: 100%;
+                height: auto !important;
+                max-width: 95% !important;
+                max-height: 78vh !important;
+                object-fit: contain;
+                padding: 24px !important;
+            }
+
+            /* About: stack copy and statistics for comfortable reading */
+            #about .grid.md\:grid-cols-2 {
+                grid-template-columns: 1fr;
+                gap: 42px;
+            }
+
+            #about h1 {
+                font-size: clamp(40px, 5.2vw, 56px);
+                line-height: 1.2;
+            }
+
+            /* Technology: two columns */
+            #technology .grid.md\:grid-cols-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 32px 24px;
+            }
+
+            .process-step::after {
+                display: none;
+            }
+
+            /* Solutions: two columns */
+            #solutions .grid.md\:grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            /* Contact: stack information and form */
+            #contact .grid.md\:grid-cols-2 {
+                grid-template-columns: 1fr;
+                gap: 42px;
+            }
+
+            #contact .grid.grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            body {
+                overflow-x: hidden;
+            }
+        }
+
+        /* MOBILE */
+        @media screen and (max-width: 767px) {
+            body {
+                width: 100%;
+                overflow-x: hidden;
+            }
+
+            section {
+                scroll-margin-top: 70px;
+            }
+
+            /* Navigation */
+            #navbar .h-20 {
+                height: 65px;
+            }
+
+            #navbar img {
+                height: 34px;
+            }
+
+            #navbar span.font-display {
+                font-size: 19px;
+            }
+
+            #mobileMenu {
+                max-height: calc(100vh - 65px);
+                overflow-y: auto;
+            }
+
+            #mobileMenu a {
+                display: block;
+                padding: 12px 15px;
+                font-size: 15px;
+            }
+
+            /* Hero */
+            #home {
+                min-height: 75vh;
+                min-height: 75svh;
+            }
+
+            #home > div {
+                height: 75vh;
+                height: 75svh;
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            .hero-logo {
+                width: 100% !important;
+                height: auto !important;
+                max-width: 100% !important;
+                max-height: 65vh !important;
+                padding: 8px !important;
+                object-fit: contain;
+            }
+
+            .wave-container {
+                height: 90px;
+            }
+
+            .wave {
+                height: 90px;
+            }
+
+            /* Consistent section spacing */
+            #about,
+            #technology,
+            #solutions,
+            #contact {
+                padding-top: 62px;
+                padding-bottom: 62px;
+            }
+
+            /* About */
+            #about .text-center.mb-16 {
+                margin-bottom: 38px;
+            }
+
+            #about h1 {
+                font-size: clamp(27px, 7.2vw, 38px);
+                line-height: 1.25;
+                margin-bottom: 25px;
+            }
+
+            #about .grid.md\:grid-cols-2 {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            #about p {
+                font-size: 15px;
+                line-height: 1.8;
+            }
+
+            #about .glass {
+                padding: 18px;
+            }
+
+            #about .glass p {
+                font-size: 16px;
+            }
+
+            #about .grid.grid-cols-2 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            #about .grid.grid-cols-2 > div {
+                padding: 16px 9px;
+            }
+
+            #about .grid.grid-cols-2 i {
+                font-size: 27px;
+            }
+
+            #about .grid.grid-cols-2 .text-2xl {
+                font-size: 21px;
+            }
+
+            /* Technology */
+            #technology h2,
+            #solutions h2 {
+                font-size: 32px;
+            }
+
+            #technology .grid.md\:grid-cols-4 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 28px 12px;
+            }
+
+            .process-step {
+                padding: 4px;
+            }
+
+            .process-step .w-20 {
+                width: 62px;
+                height: 62px;
+            }
+
+            .process-step i {
+                font-size: 23px;
+            }
+
+            .process-step h3 {
+                font-size: 14px;
+                line-height: 1.4;
+            }
+
+            .process-step p {
+                font-size: 12px;
+                line-height: 1.6;
+            }
+
+            .process-step::after {
+                display: none;
+            }
+
+            /* Solutions */
+            #solutions .flex.items-center.justify-center {
+                flex-wrap: wrap;
+                gap: 9px;
+                font-size: 21px;
+            }
+
+            #solutions .grid.md\:grid-cols-2 {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .solution-card {
+                padding: 21px;
+            }
+
+            .solution-card h3 {
+                font-size: 18px;
+            }
+
+            .solution-card p {
+                font-size: 14px;
+                line-height: 1.7;
+            }
+
+            /* Contact */
+            #contact .grid.md\:grid-cols-2 {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            #contact h2 {
+                font-size: 32px;
+            }
+
+            #contact p {
+                font-size: 15px;
+                line-height: 1.7;
+            }
+
+            #contact .glass {
+                padding: 20px;
+            }
+
+            #contact .grid.grid-cols-2 {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            #contact input,
+            #contact select,
+            #contact textarea {
+                width: 100%;
+                min-height: 48px;
+                box-sizing: border-box;
+                font-size: 16px;
+            }
+
+            #contact textarea {
+                min-height: 110px;
+            }
+
+            #contact button[type="submit"] {
+                padding: 14px;
+                font-size: 16px;
+            }
+
+            /* Footer */
+            footer {
+                padding-top: 35px;
+                padding-bottom: 35px;
+            }
+
+            footer .flex {
+                gap: 15px;
+            }
+
+            footer p {
+                font-size: 12px;
+                line-height: 1.8;
+                overflow-wrap: anywhere;
+            }
+
+            /* Floating WhatsApp button */
+            body > a[href*="wa.me"] {
+                right: 16px;
+                bottom: 18px;
+                padding: 13px;
+            }
+
+            body > a[href*="wa.me"] span {
+                display: none;
+            }
+        }
+
+        /* EXTRA-SMALL PHONES */
+        @media screen and (max-width: 380px) {
+            #about h1 {
+                font-size: 27px;
+            }
+
+            #technology h2,
+            #solutions h2,
+            #contact h2 {
+                font-size: 28px;
+            }
+
+            #about .grid.grid-cols-2 > div {
+                padding: 13px 7px;
+            }
+
+            #technology .grid.md\:grid-cols-4 {
+                gap: 24px 8px;
+            }
+
+            .process-step h3 {
+                font-size: 13px;
+            }
+
+            .solution-card {
+                padding: 18px;
+            }
+        }
+
+        /* Respect reduced-motion accessibility preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
     </style>
 </head>
 <body class="gradient-bg">
